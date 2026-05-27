@@ -114,24 +114,54 @@ body {
 
 .document-row {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.5fr 100px;
+  grid-template-columns: minmax(220px, 1fr) minmax(180px, 0.9fr) minmax(260px, 1.4fr) auto;
   gap: 15px;
   margin-bottom: 20px;
-  align-items: flex-end;
+  align-items: center;
+}
+
+.document-row .form-group {
+  margin-bottom: 0;
+}
+
+.document-row .form-group label {
+  margin-bottom: 8px;
+}
+
+.document-row .form-group input,
+.document-row .form-group select {
+  width: 100%;
+}
+
+.document-row .form-group input[type="file"] {
+  min-height: 46px;
 }
 
 .button-group {
   display: flex;
   gap: 10px;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
 }
 
 .icon-btn {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: none;
-  padding: 12px;
-  border-radius: 6px;
+  border-radius: 12px;
   cursor: pointer;
   color: white;
   font-size: 18px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.icon-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
 }
 
 .add-btn {
