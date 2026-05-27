@@ -5,7 +5,7 @@ import api from "../services/api";
 import DocumentUpload from "./DocumentUpload";
 
 import {
-  toast,
+    toast,
 } from "react-toastify";
 
 const CandidateForm = () => {
@@ -181,152 +181,122 @@ const CandidateForm = () => {
   };
 
   return (
-    <div
-      className="
-        min-h-screen
-        bg-gray-100
-        flex
-        justify-center
-        items-center
-        p-5
-      "
-    >
+    <div className="container">
 
       <form
         onSubmit={handleSubmit}
-        className="
-          bg-white
-          p-8
-          rounded-lg
-          shadow-lg
-          w-full
-          max-w-5xl
-          space-y-6
-        "
+        className="form-container"
       >
 
-        <h1
-          className="
-            text-3xl
-            font-bold
-            text-center
-          "
-        >
+        <h1 className="title">
           MERN STACK MACHINE TEST
         </h1>
 
-        <div
-          className="
-            grid
-            grid-cols-1
-            md:grid-cols-2
-            gap-5
-          "
-        >
+        <div className="grid-2">
 
-          <input
-            type="text"
-            name="firstName"
-            placeholder="First Name"
-            onChange={handleChange}
-            className="
-              border
-              p-3
-              rounded
-            "
-            required
-          />
+          <div className="form-group">
+            <label>
+              First Name
+              <span className="required">*</span>
+            </label>
+            <input
+              type="text"
+              name="firstName"
+              placeholder="Enter your first name here..."
+              onChange={handleChange}
+              value={formData.firstName}
+              required
+            />
+          </div>
 
-          <input
-            type="text"
-            name="lastName"
-            placeholder="Last Name"
-            onChange={handleChange}
-            className="
-              border
-              p-3
-              rounded
-            "
-            required
-          />
+          <div className="form-group">
+            <label>
+              Last Name
+              <span className="required">*</span>
+            </label>
+            <input
+              type="text"
+              name="lastName"
+              placeholder="Enter your last name here..."
+              onChange={handleChange}
+              value={formData.lastName}
+              required
+            />
+          </div>
 
-          <input
-            type="email"
-            name="email"
-            placeholder="E-mail"
-            onChange={handleChange}
-            className="
-              border
-              p-3
-              rounded
-            "
-            required
-          />
+          <div className="form-group">
+            <label>
+              E-mail
+              <span className="required">*</span>
+            </label>
+            <input
+              type="email"
+              name="email"
+              placeholder="ex: myname@example.com"
+              onChange={handleChange}
+              value={formData.email}
+              required
+            />
+          </div>
 
-          <input
-            type="date"
-            name="dob"
-            onChange={handleChange}
-            className="
-              border
-              p-3
-              rounded
-            "
-            required
-          />
+          <div className="form-group">
+            <label>
+              Date of Birth
+              <span className="required">*</span>
+            </label>
+            <input
+              type="date"
+              name="dob"
+              onChange={handleChange}
+              value={formData.dob}
+              required
+            />
+            <small>(Min. age should be 18 Years)</small>
+          </div>
 
         </div>
 
-        <h2
-          className="
-            text-xl
-            font-semibold
-          "
-        >
+        <h2 className="section-title">
           Residential Address
         </h2>
 
-        <div
-          className="
-            grid
-            grid-cols-1
-            md:grid-cols-2
-            gap-5
-          "
-        >
+        <div className="grid-2">
 
-          <input
-            type="text"
-            name="resStreet1"
-            placeholder="Street 1"
-            onChange={handleChange}
-            className="
-              border
-              p-3
-              rounded
-            "
-            required
-          />
+          <div className="form-group">
+            <label>
+              Street 1
+              <span className="required">*</span>
+            </label>
+            <input
+              type="text"
+              name="resStreet1"
+              onChange={handleChange}
+              value={formData.resStreet1}
+              required
+            />
+          </div>
 
-          <input
-            type="text"
-            name="resStreet2"
-            placeholder="Street 2"
-            onChange={handleChange}
-            className="
-              border
-              p-3
-              rounded
-            "
-            required
-          />
+          <div className="form-group">
+            <label>
+              Street 2
+              <span className="required">*</span>
+            </label>
+            <input
+              type="text"
+              name="resStreet2"
+              onChange={handleChange}
+              value={formData.resStreet2}
+              required
+            />
+          </div>
 
         </div>
 
-        <div className="flex gap-3">
+        <div className="checkbox-container">
 
           <input
             type="checkbox"
+            id="sameAddress"
             checked={sameAddress}
             onChange={(e) =>
               setSameAddress(
@@ -335,7 +305,7 @@ const CandidateForm = () => {
             }
           />
 
-          <label>
+          <label htmlFor="sameAddress">
             Same as Residential Address
           </label>
 
@@ -344,58 +314,43 @@ const CandidateForm = () => {
         {!sameAddress && (
 
           <>
-            <h2
-              className="
-                text-xl
-                font-semibold
-              "
-            >
+            <h2 className="section-title">
               Permanent Address
             </h2>
 
-            <div
-              className="
-                grid
-                grid-cols-1
-                md:grid-cols-2
-                gap-5
-              "
-            >
+            <div className="grid-2">
 
-              <input
-                type="text"
-                name="perStreet1"
-                placeholder="Street 1"
-                onChange={handleChange}
-                className="
-                  border
-                  p-3
-                  rounded
-                "
-              />
+              <div className="form-group">
+                <label>
+                  Street 1
+                  <span className="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  name="perStreet1"
+                  onChange={handleChange}
+                  value={formData.perStreet1}
+                />
+              </div>
 
-              <input
-                type="text"
-                name="perStreet2"
-                placeholder="Street 2"
-                onChange={handleChange}
-                className="
-                  border
-                  p-3
-                  rounded
-                "
-              />
+              <div className="form-group">
+                <label>
+                  Street 2
+                  <span className="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  name="perStreet2"
+                  onChange={handleChange}
+                  value={formData.perStreet2}
+                />
+              </div>
 
             </div>
           </>
         )}
 
-        <h2
-          className="
-            text-xl
-            font-semibold
-          "
-        >
+        <h2 className="section-title">
           Upload Documents
         </h2>
 
@@ -404,19 +359,12 @@ const CandidateForm = () => {
           setDocuments={setDocuments}
         />
 
-        <div className="flex justify-center">
+        <div className="submit-container">
 
           <button
             type="submit"
             disabled={loading}
-            className="
-              bg-black
-              text-white
-              px-10
-              py-3
-              rounded
-              text-lg
-            "
+            className="submit-btn"
           >
 
             {loading

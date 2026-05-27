@@ -50,96 +50,90 @@ const DocumentUpload = ({
   };
 
   return (
-    <div className="space-y-4">
+    <div>
 
       {documents.map(
         (doc, index) => (
 
           <div
             key={index}
-            className="
-              grid
-              grid-cols-1
-              md:grid-cols-4
-              gap-4
-            "
+            className="document-row"
           >
 
-            <input
-              type="text"
-              placeholder="File Name"
-              value={doc.fileName}
-              onChange={(e) =>
-                handleChange(
-                  index,
-                  "fileName",
-                  e.target.value
-                )
-              }
-              className="
-                border
-                p-2
-                rounded
-              "
-            />
+            <div className="form-group">
+              <label>
+                File Name
+                <span className="required">*</span>
+              </label>
+              <input
+                type="text"
+                placeholder="File Name"
+                value={doc.fileName}
+                onChange={(e) =>
+                  handleChange(
+                    index,
+                    "fileName",
+                    e.target.value
+                  )
+                }
+              />
+            </div>
 
-            <select
-              value={doc.fileType}
-              onChange={(e) =>
-                handleChange(
-                  index,
-                  "fileType",
-                  e.target.value
-                )
-              }
-              className="
-                border
-                p-2
-                rounded
-              "
-            >
+            <div className="form-group">
+              <label>
+                Type of File
+                <span className="required">*</span>
+              </label>
+              <select
+                value={doc.fileType}
+                onChange={(e) =>
+                  handleChange(
+                    index,
+                    "fileType",
+                    e.target.value
+                  )
+                }
+              >
 
-              <option value="">
-                Select Type
-              </option>
+                <option value="">
+                  Select Type
+                </option>
 
-              <option value="image">
-                Image
-              </option>
+                <option value="image">
+                  Image (image, pdf.)
+                </option>
 
-              <option value="pdf">
-                PDF
-              </option>
+                <option value="pdf">
+                  PDF (image, pdf.)
+                </option>
 
-            </select>
+              </select>
+            </div>
 
-            <input
-              type="file"
-              onChange={(e) =>
-                handleChange(
-                  index,
-                  "file",
-                  e.target.files[0]
-                )
-              }
-              className="
-                border
-                p-2
-                rounded
-              "
-            />
+            <div className="form-group">
+              <label>
+                Upload Document
+                <span className="required">*</span>
+              </label>
+              <input
+                type="file"
+                onChange={(e) =>
+                  handleChange(
+                    index,
+                    "file",
+                    e.target.files[0]
+                  )
+                }
+              />
+            </div>
 
-            <div className="flex gap-2">
+            <div className="button-group">
 
               <button
                 type="button"
                 onClick={addDocument}
-                className="
-                  bg-black
-                  text-white
-                  p-3
-                  rounded
-                "
+                className="icon-btn add-btn"
+                title="Add document"
               >
                 <FaPlus />
               </button>
@@ -151,12 +145,8 @@ const DocumentUpload = ({
                     index
                   )
                 }
-                className="
-                  bg-red-500
-                  text-white
-                  p-3
-                  rounded
-                "
+                className="icon-btn delete-btn"
+                title="Delete document"
               >
                 <MdDelete />
               </button>
